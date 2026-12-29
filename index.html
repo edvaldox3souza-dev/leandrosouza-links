@@ -15,6 +15,12 @@
   <meta property="og:image" content="https://leandrosouza.eu.org/assets/og.svg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Leandro Souza">
   <link rel="stylesheet" href="assets/estilo.css">
   <script src="assets/app.js" defer></script>
 </head>
@@ -29,6 +35,13 @@
     <nav id="links" aria-label="Links do Leandro"></nav>
 
     <button id="compartilhar" type="button">Compartilhar esta página</button>
+    <div id="instalar" hidden>
+      <p><strong>Instalar o app do Leandro</strong><br><span>Acesso rápido às ofertas, direto da tela inicial.</span></p>
+      <div class="instalar-acoes">
+        <button id="instalar-sim" type="button">Instalar</button>
+        <button id="instalar-nao" type="button">Agora não</button>
+      </div>
+    </div>
     <p id="status" role="status" aria-live="polite"></p>
 
     <footer>
