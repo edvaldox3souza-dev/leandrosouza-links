@@ -1,0 +1,176 @@
+"use strict";
+/* Página de links do Leandro — dados vêm de data/content.json (editável no /admin).
+   Segurança: todo texto entra via textContent (sem HTML) e URL só https:. */
+
+const TEMAS_VALIDOS = ["petroleo-ambar", "grafite-dourado", "azul-noite", "claro-elegante"];
+const ICONES_VALIDOS = ["whatsapp", "shopee", "amazon", "mercadolivre", "instagram", "telegram", "youtube", "site", "outro"];
+
+/* Ícones SVG próprios, simples e genéricos (sem logotipos de marcas). */
+const ICONES = {
+  whatsapp: '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8.8c.3-.7 1.2-.7 1.5 0l.5 1.2c.1.4 0 .8-.3 1.1.8 1.4 1.9 2.5 3.3 3.3.3-.3.7-.4 1.1-.3l1.2.5c.7.3.7 1.2 0 1.5-3.9 1.9-9-3.4-7.3-7.3Z" fill="currentColor"/>',
+  shopee: '<path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10V6a3 3 0 0 1 6 0v4" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  amazon: '<path d="M4 8.5 12 5l8 3.5v7L12 19l-8-3.5v-7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 8.5 12 12l8-3.5M12 12v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  mercadolivre: '<circle cx="9" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/><path d="M3 4h2l2.4 11h10.2L20 8H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  instagram: '<rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/>',
+  telegram: '<path d="M21 4 3.5 11l5 2 2 6 3-4 5 4L21 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  youtube: '<rect x="3" y="6" width="18" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10.5 9.5 4.5 2.5-4.5 2.5v-5Z" fill="currentColor"/>',
+  site: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.7 5.2 3.7 8.5s-1.2 6.2-3.7 8.5c-2.5-2.3-3.7-5.2-3.7-8.5S9.5 5.8 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+  outro: '<path d="M10.5 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7l-1.5 1.5M13.5 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7L12 17.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+};
+
+function urlSegura(valor) {
+  if (typeof valor !== "string") return null;
+  const texto = valor.trim();
+  if (!texto) return null;
+  try {
+    const url = new URL(texto);
+    if (url.protocol !== "https:") return null; // bloqueia javascript:, data:, http: etc.
+    if (url.username || url.password) return null;
+    return url.href;
+  } catch { return null; }
+}
+
+function fotoSegura(valor) {
+  if (typeof valor !== "string") return null;
+  const texto = valor.trim();
+  if (!texto) return null;
+  if (/^\/?assets\/[A-Za-z0-9._\-/]+$/.test(texto) && !texto.includes("..")) return texto;
+  return urlSegura(texto);
+}
+
+function textoSeguro(valor, limite) {
+  return typeof valor === "string" ? valor.trim().slice(0, limite || 200) : "";
+}
+
+function iconeSvg(nome) {
+  const chave = ICONES_VALIDOS.includes(nome) ? nome : "outro";
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.innerHTML = ICONES[chave]; // apenas ícones internos fixos, nunca dado do admin
+  return svg;
+}
+
+function montarLink(link) {
+  const titulo = textoSeguro(link.titulo, 80) || "Link";
+  const descricao = textoSeguro(link.descricao, 120);
+  const url = urlSegura(link.url);
+  const clicavel = link.ativo === true && url !== null;
+
+  const item = document.createElement(clicavel ? "a" : "div");
+  item.className = "cartao" + (link.destaque ? " destaque" : "") + (clicavel ? "" : " em-breve");
+  if (clicavel) {
+    item.href = url;
+    item.target = "_blank";
+    item.rel = "noopener noreferrer" + (link.publi ? " sponsored" : "");
+    item.setAttribute("aria-label", titulo + (descricao ? " — " + descricao : ""));
+  } else {
+    item.setAttribute("aria-disabled", "true");
+  }
+
+  const icone = document.createElement("span");
+  icone.className = "icone";
+  icone.appendChild(iconeSvg(link.icone));
+  item.appendChild(icone);
+
+  const textos = document.createElement("span");
+  textos.className = "textos";
+  const t = document.createElement("strong");
+  t.textContent = titulo;
+  textos.appendChild(t);
+  if (descricao) {
+    const d = document.createElement("small");
+    d.textContent = descricao;
+    textos.appendChild(d);
+  }
+  item.appendChild(textos);
+
+  const selo = document.createElement("span");
+  selo.className = "selo-link";
+  selo.textContent = clicavel ? (link.publi ? "#publi" : "↗") : "em breve";
+  item.appendChild(selo);
+  return item;
+}
+
+function renderizar(dados) {
+  const perfil = dados.perfil || {};
+  const tema = TEMAS_VALIDOS.includes(perfil.tema) ? perfil.tema : TEMAS_VALIDOS[0];
+  document.documentElement.dataset.tema = tema;
+
+  document.getElementById("nome").textContent = textoSeguro(perfil.nome, 60) || "Leandro Souza";
+  document.getElementById("bio").textContent = textoSeguro(perfil.bio, 160);
+  document.getElementById("cidade").textContent = textoSeguro(perfil.cidade, 60);
+  document.getElementById("selo").textContent = textoSeguro(perfil.selo, 40);
+  document.title = (textoSeguro(perfil.nome, 60) || "Leandro Souza") + " — Ofertas e links";
+
+  const avatar = document.getElementById("avatar");
+  const foto = fotoSegura(perfil.foto);
+  avatar.textContent = "";
+  if (foto) {
+    const img = document.createElement("img");
+    img.src = foto;
+    img.alt = "Foto de " + (textoSeguro(perfil.nome, 60) || "Leandro Souza");
+    img.loading = "eager";
+    img.onerror = () => { avatar.textContent = textoSeguro(perfil.iniciais, 3) || "LS"; };
+    avatar.appendChild(img);
+  } else {
+    avatar.textContent = textoSeguro(perfil.iniciais, 3) || "LS";
+  }
+
+  const lista = document.getElementById("links");
+  lista.textContent = "";
+  const links = Array.isArray(dados.links) ? dados.links : [];
+  let visiveis = 0;
+  for (const link of links) {
+    if (!link || typeof link !== "object") continue;
+    const url = urlSegura(link.url);
+    const ativo = link.ativo === true && url !== null;
+    if (!ativo && link.mostrar_em_breve !== true) continue;
+    lista.appendChild(montarLink(link));
+    visiveis++;
+  }
+  if (!visiveis) {
+    const vazio = document.createElement("p");
+    vazio.className = "vazio";
+    vazio.textContent = "Novos links em breve.";
+    lista.appendChild(vazio);
+  }
+
+  const rodape = dados.rodape || {};
+  document.getElementById("aviso").textContent = textoSeguro(rodape.aviso, 300);
+  document.getElementById("creditos").textContent = textoSeguro(rodape.creditos, 120);
+}
+
+async function iniciar() {
+  const status = document.getElementById("status");
+  try {
+    const resposta = await fetch("data/content.json", { cache: "no-cache" });
+    if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+    renderizar(await resposta.json());
+    status.textContent = "";
+  } catch (erro) {
+    status.textContent = "Não foi possível carregar os links agora. Tente recarregar a página.";
+  }
+}
+
+function compartilhar() {
+  const dados = { title: document.title, text: "Ofertas e links do Leandro Souza", url: location.href };
+  if (navigator.share) { navigator.share(dados).catch(() => {}); return; }
+  const status = document.getElementById("status");
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(location.href)
+      .then(() => { status.textContent = "Link copiado."; })
+      .catch(() => { status.textContent = location.href; });
+  } else { status.textContent = location.href; }
+}
+
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("compartilhar").addEventListener("click", compartilhar);
+    iniciar();
+  });
+}
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { urlSegura, fotoSegura, textoSeguro, TEMAS_VALIDOS, ICONES_VALIDOS };
+}
