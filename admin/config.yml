@@ -41,6 +41,7 @@ collections:
               - { name: selo, label: Selo, widget: string, required: false, hint: "Ex.: Links atualizados" }
               - { name: iniciais, label: Iniciais do avatar, widget: string, default: "LS", hint: "Aparecem quando não há foto." }
               - { name: foto, label: Foto, widget: image, required: false, hint: "Foto quadrada, de preferência. Sem foto, aparecem as iniciais." }
+              - { name: fundo, label: "Foto de fundo da página", widget: image, required: false, hint: "Imagem vertical escura. Vazio usa a aurora padrão." }
               - name: tema
                 label: Tema da página
                 widget: select
