@@ -159,7 +159,7 @@ body{background-image:linear-gradient(rgba(5,5,18,.12),rgba(5,5,18,.34)),url("fu
 @media (max-width:640px){body{background-attachment:scroll}}
 
 /* Fundo regulável: mesma foto, de noite a dia */
-:root{--fundo-brilho:1.15;--fundo-cor:0deg;--fundo-veu:.22}
+:root{--fundo-brilho:1;--fundo-cor:0deg;--fundo-veu:.08}
 body{background-image:none}
 #fundo{position:fixed;inset:0;z-index:0;background-image:url("fundo-salvador.webp");background-size:cover;background-position:center top;background-repeat:no-repeat;filter:brightness(var(--fundo-brilho)) saturate(1.12) hue-rotate(var(--fundo-cor));transition:filter .25s ease}
 #ceu{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(5,5,18,var(--fundo-veu)),rgba(5,5,18,calc(var(--fundo-veu) + .16)))}
@@ -174,3 +174,8 @@ main{z-index:1}
 .regulador-acoes button{flex:1;padding:9px 6px;border-radius:999px;cursor:pointer;font-weight:800;font-size:12.5px;color:#fff;background:linear-gradient(120deg,var(--destaque),var(--destaque2));border:none}
 #reg-fechar{background:transparent;border:1px solid var(--borda);color:var(--suave)}
 #regulador small{color:var(--suave);font-size:11.5px;line-height:1.5}
+
+/* Foto diurna: vidro mais escuro para leitura sobre o céu claro */
+.cartao{background:linear-gradient(135deg,rgba(10,16,44,.62),rgba(10,16,44,.45) 45%,rgba(10,16,44,.55));border-color:rgba(255,255,255,.35)}
+#musica{background:linear-gradient(135deg,rgba(10,16,44,.62),rgba(10,16,44,.45))}
+h1,#cidade,#bio,footer{text-shadow:0 2px 14px rgba(0,20,60,.55),0 1px 3px rgba(0,20,60,.6)}
