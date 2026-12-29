@@ -25,6 +25,8 @@
   <script src="assets/app.js" defer></script>
 </head>
 <body>
+  <div id="fundo" aria-hidden="true"></div>
+  <div id="ceu" aria-hidden="true"></div>
   <main>
     <section id="musica" hidden aria-label="Música da página">
       <img id="musica-capa" alt="" width="96" height="54">
@@ -55,6 +57,20 @@
       <p id="creditos">© Leandro Souza · Salvador · BA</p>
     </footer>
   </main>
+  <button id="regular-abrir" type="button" aria-label="Regular o fundo">🎚</button>
+  <section id="regulador" hidden aria-label="Regular fundo da página">
+    <strong>Regular fundo</strong>
+    <label>Brilho <span id="reg-brilho-valor"></span><input id="reg-brilho" type="range" min="60" max="190" step="1"></label>
+    <label>Cor <span id="reg-cor-valor"></span><input id="reg-cor" type="range" min="-40" max="40" step="1"></label>
+    <label>Véu escuro <span id="reg-veu-valor"></span><input id="reg-veu" type="range" min="0" max="70" step="1"></label>
+    <div class="regulador-acoes">
+      <button id="reg-noite" type="button">Noite</button>
+      <button id="reg-entardecer" type="button">Entardecer</button>
+      <button id="reg-dia" type="button">Dia</button>
+      <button id="reg-fechar" type="button">Fechar</button>
+    </div>
+    <small>Arraste e veja a mesma foto clarear de noite pra dia. Fica salvo neste aparelho; o padrão pra todo mundo você define no painel admin.</small>
+  </section>
   <noscript><p style="text-align:center;padding:0 20px">Ative o JavaScript para ver os links, ou acesse o Instagram: https://instagram.com/leandrosouza9322</p></noscript>
 </body>
 </html>
