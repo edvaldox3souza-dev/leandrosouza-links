@@ -71,7 +71,15 @@ function montarLink(link) {
 
   const icone = document.createElement("span");
   icone.className = "icone";
-  icone.appendChild(iconeSvg(link.icone));
+  const miniatura = fotoSegura(link.imagem);
+  if (miniatura) {
+    const img = document.createElement("img");
+    img.src = miniatura; img.alt = ""; img.loading = "lazy";
+    img.onerror = () => { icone.textContent = ""; icone.appendChild(iconeSvg(link.icone)); };
+    icone.appendChild(img);
+  } else {
+    icone.appendChild(iconeSvg(link.icone));
+  }
   item.appendChild(icone);
 
   const textos = document.createElement("span");
@@ -127,7 +135,14 @@ function renderizar(dados) {
     const url = urlSegura(link.url);
     const ativo = link.ativo === true && url !== null;
     if (!ativo && link.mostrar_em_breve !== true) continue;
-    lista.appendChild(montarLink(link));
+    const agora = Date.now();
+    const inicio = link.mostrar_a_partir_de ? Date.parse(link.mostrar_a_partir_de) : NaN;
+    const fim = link.mostrar_ate ? Date.parse(link.mostrar_ate) : NaN;
+    if (!Number.isNaN(inicio) && agora < inicio) continue;
+    if (!Number.isNaN(fim) && agora > fim) continue;
+    const item = montarLink(link);
+    item.style.setProperty("--i", visiveis);
+    lista.appendChild(item);
     visiveis++;
   }
   if (!visiveis) {
@@ -137,6 +152,8 @@ function renderizar(dados) {
     lista.appendChild(vazio);
   }
 
+  document.getElementById("compartilhar").style.setProperty("--total", visiveis);
+  prepararMusica(dados.musica || {});
   const rodape = dados.rodape || {};
   document.getElementById("aviso").textContent = textoSeguro(rodape.aviso, 300);
   document.getElementById("creditos").textContent = textoSeguro(rodape.creditos, 120);
@@ -163,6 +180,75 @@ function compartilhar() {
       .then(() => { status.textContent = "Link copiado."; })
       .catch(() => { status.textContent = location.href; });
   } else { status.textContent = location.href; }
+}
+
+/* Reflexo de vidro que segue mouse/dedo nos cartões. */
+function prepararReflexo() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const lista = document.getElementById("links");
+  let pendente = null;
+  const aplicar = () => {
+    if (!pendente) return;
+    const { cartao, x, y } = pendente; pendente = null;
+    const r = cartao.getBoundingClientRect();
+    cartao.style.setProperty("--mx", ((x - r.left) / r.width * 100) + "%");
+    cartao.style.setProperty("--my", ((y - r.top) / r.height * 100) + "%");
+  };
+  lista.addEventListener("pointermove", (e) => {
+    const cartao = e.target.closest(".cartao");
+    if (!cartao) return;
+    pendente = { cartao, x: e.clientX, y: e.clientY };
+    requestAnimationFrame(aplicar);
+  }, { passive: true });
+  lista.addEventListener("pointerdown", (e) => {
+    const cartao = e.target.closest(".cartao");
+    if (cartao) cartao.classList.add("tocando");
+  }, { passive: true });
+  ["pointerup", "pointercancel", "pointerleave"].forEach((ev) =>
+    lista.addEventListener(ev, () => lista.querySelectorAll(".tocando")
+      .forEach((c) => c.classList.remove("tocando")), { passive: true }));
+}
+
+/* Música do YouTube configurável no painel: player visível, toca no toque
+   (regra do navegador e dos termos do YouTube — nada de player escondido). */
+function idYoutube(url) {
+  try {
+    const u = new URL(String(url || ""));
+    if (!["www.youtube.com", "youtube.com", "m.youtube.com", "youtu.be", "www.youtube-nocookie.com"].includes(u.hostname)) return null;
+    const id = u.hostname === "youtu.be" ? u.pathname.slice(1)
+      : (u.searchParams.get("v") || u.pathname.split("/").filter(Boolean).pop());
+    return /^[A-Za-z0-9_-]{11}$/.test(id || "") ? id : null;
+  } catch { return null; }
+}
+let musicaPreparada = false;
+function prepararMusica(cfg) {
+  if (musicaPreparada) return;
+  const caixa = document.getElementById("musica");
+  const lista = Array.isArray(cfg.musicas) ? cfg.musicas : [];
+  const itens = lista.map((m) => ({ titulo: textoSeguro(m && m.titulo, 80), id: idYoutube(m && m.url) })).filter((m) => m.id);
+  if (cfg.ativo !== true || !itens.length) { caixa.hidden = true; return; }
+  musicaPreparada = true;
+  caixa.hidden = false;
+  document.getElementById("musica-titulo").textContent = textoSeguro(cfg.titulo, 60) || itens[0].titulo || "Música do momento";
+  document.getElementById("musica-capa").src = "https://i.ytimg.com/vi/" + itens[0].id + "/hqdefault.jpg";
+  const volume = Math.min(100, Math.max(0, Number(cfg.volume) || 70));
+  document.getElementById("musica-play").addEventListener("click", () => {
+    caixa.classList.add("tocando");
+    document.getElementById("musica-dica").textContent = "Tocando agora";
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(s);
+    window.onYouTubeIframeAPIReady = () => {
+      new window.YT.Player("musica-player", {
+        width: "100%", height: "270", videoId: itens[0].id,
+        playerVars: { playsinline: 1, rel: 0, playlist: itens.slice(1).map((m) => m.id).join(",") },
+        events: {
+          onReady: (e) => { e.target.setVolume(volume); e.target.playVideo(); },
+          onStateChange: (e) => { if (cfg.repetir && e.data === window.YT.PlayerState.ENDED) e.target.playVideoAt(0); }
+        }
+      });
+    };
+  }, { once: true });
 }
 
 /* PWA: registra o service worker e pergunta se quer instalar o app. */
@@ -203,8 +289,9 @@ if (typeof document !== "undefined") {
     document.getElementById("compartilhar").addEventListener("click", compartilhar);
     iniciar();
     prepararPwa();
+    prepararReflexo();
   });
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { urlSegura, fotoSegura, textoSeguro, TEMAS_VALIDOS, ICONES_VALIDOS };
+  module.exports = { urlSegura, fotoSegura, textoSeguro, idYoutube, TEMAS_VALIDOS, ICONES_VALIDOS };
 }
