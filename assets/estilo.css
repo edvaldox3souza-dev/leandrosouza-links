@@ -86,3 +86,13 @@ a.cartao:hover,a.cartao:focus-visible{
 footer{margin-top:26px;color:var(--suave);font-size:12.5px;line-height:1.65}
 #creditos{margin-top:6px;opacity:.8}
 .vazio{color:var(--suave);text-align:center;padding:20px}
+
+/* Convite de instalação modesto: barrinha flutuante embaixo, sem tomar a tela. */
+#instalar{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:10;max-width:492px;margin:0 auto;padding:12px 14px;border-radius:16px;text-align:left;background:rgba(16,14,34,.92);border:1px solid color-mix(in srgb,var(--destaque) 50%,transparent);backdrop-filter:blur(14px);box-shadow:0 14px 36px rgba(0,0,0,.45);display:flex;align-items:center;gap:12px}
+#instalar[hidden]{display:none}
+#instalar p{flex:1;font-size:13.5px;line-height:1.4}
+#instalar span{color:var(--suave);font-size:12px}
+.instalar-acoes{display:flex;gap:8px;flex:0 0 auto}
+#instalar-sim{padding:9px 16px;border:none;border-radius:999px;cursor:pointer;font-weight:800;font-size:13.5px;color:#fff;background:linear-gradient(120deg,var(--destaque),var(--destaque2))}
+#instalar-nao{padding:9px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px;color:var(--suave);background:transparent;border:1px solid var(--borda)}
+body{padding-bottom:96px}

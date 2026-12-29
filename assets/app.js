@@ -165,10 +165,44 @@ function compartilhar() {
   } else { status.textContent = location.href; }
 }
 
+/* PWA: registra o service worker e pergunta se quer instalar o app. */
+let conviteInstalacao = null;
+function prepararPwa() {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  const caixa = document.getElementById("instalar");
+  const jaInstalado = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const dispensado = Number(localStorage.getItem("instalar-dispensado") || 0);
+  const podePerguntar = !jaInstalado && Date.now() - dispensado > 7 * 24 * 3600 * 1000;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    conviteInstalacao = e;
+    if (podePerguntar) caixa.hidden = false;
+  });
+  const ehIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (ehIos && podePerguntar) {
+    caixa.querySelector("span").textContent = "No iPhone: toque em Compartilhar e depois em \u201cAdicionar à Tela de Início\u201d.";
+    document.getElementById("instalar-sim").textContent = "Entendi";
+    caixa.hidden = false;
+  }
+  document.getElementById("instalar-sim").addEventListener("click", async () => {
+    caixa.hidden = true;
+    if (!conviteInstalacao) return;
+    conviteInstalacao.prompt();
+    await conviteInstalacao.userChoice.catch(() => {});
+    conviteInstalacao = null;
+  });
+  document.getElementById("instalar-nao").addEventListener("click", () => {
+    caixa.hidden = true;
+    localStorage.setItem("instalar-dispensado", String(Date.now()));
+  });
+  window.addEventListener("appinstalled", () => { caixa.hidden = true; });
+}
+
 if (typeof document !== "undefined") {
   document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("compartilhar").addEventListener("click", compartilhar);
     iniciar();
+    prepararPwa();
   });
 }
 if (typeof module !== "undefined" && module.exports) {
