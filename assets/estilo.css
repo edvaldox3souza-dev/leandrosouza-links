@@ -199,3 +199,44 @@ h1,#cidade,#bio,footer{text-shadow:0 1px 0 rgba(255,255,255,.85)}
 .musica-textos small{color:#4c5878}
 footer{color:#3d4a6e;font-weight:600}
 #status{color:#3d4a6e}
+
+/* ===== Legibilidade extrema + ícones de marca (auditoria 29/12) ===== */
+main{padding-top:30px}
+#avatar{width:98px;height:98px;font-size:34px;background:linear-gradient(135deg,#5b3df0,#0096c7)}
+h1{font-size:31px;color:#0f1730;text-shadow:0 0 14px rgba(255,255,255,.95),0 0 5px #fff}
+#cidade{font-size:16px;color:#2f3a5c;text-shadow:0 0 10px #fff,0 0 4px #fff}
+#bio{font-size:17px;font-weight:650;color:#2f3a5c;text-shadow:0 0 10px #fff,0 0 4px #fff}
+#selo{font-size:13.5px;color:#6d3b00;background:rgba(255,209,102,.55);border-color:rgba(150,100,0,.55)}
+#links{gap:13px;margin-top:24px;min-height:440px}
+.cartao{background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(255,255,255,.93));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid rgba(23,32,58,.20);box-shadow:0 14px 32px rgba(23,32,58,.20),inset 0 1px 0 #fff;padding:15px 17px}
+.cartao.destaque{background:linear-gradient(120deg,rgba(37,211,102,.20),rgba(255,255,255,.96) 55%);border:2px solid rgba(18,140,126,.55)}
+.cartao.em-breve{opacity:1}
+.cartao.em-breve .icone{filter:saturate(.75)}
+.textos strong{font-size:17.5px;font-weight:800;color:#0f1730}
+.textos small{font-size:14.5px;font-weight:600;color:#33406b}
+.selo-link{font-size:12.5px;font-weight:800;color:#47557d;background:#eef1f8;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.cartao.em-breve .selo-link{color:#6d3b00;background:rgba(255,209,102,.55)}
+.cartao.destaque .selo-link{color:#075e54;background:rgba(37,211,102,.25)}
+a.cartao:focus-visible{outline:3px solid #5b3df0;outline-offset:2px}
+/* Ícone de marca na frente do texto */
+.icone{width:52px;height:52px;border-radius:50%;border:2px solid #fff;color:#fff;flex:none}
+.icone svg{width:29px;height:29px}
+.icone-whatsapp{background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 8px 20px rgba(18,140,126,.45)}
+.icone-shopee{background:linear-gradient(135deg,#FF7337,#EE4D2D);box-shadow:0 8px 20px rgba(238,77,45,.45)}
+.icone-amazon{background:#131921;box-shadow:0 8px 20px rgba(19,25,33,.45)}
+.icone-mercadolivre{background:#FFE600;color:#2D3277;box-shadow:0 8px 20px rgba(220,190,0,.5)}
+.icone-instagram{background:linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5);box-shadow:0 8px 20px rgba(214,41,118,.45)}
+.icone-telegram{background:#229ED9;box-shadow:0 8px 20px rgba(34,158,217,.45)}
+.icone-youtube{background:#FF0000;box-shadow:0 8px 20px rgba(255,0,0,.4)}
+.icone-site,.icone-outro{background:linear-gradient(135deg,#5b3df0,#0096c7);box-shadow:0 8px 20px rgba(91,61,240,.4)}
+#compartilhar{background:linear-gradient(120deg,#5b3df0,#0077b6);font-size:16px;padding:16px 34px;min-height:54px}
+#musica{background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(255,255,255,.93));border:1.5px solid rgba(23,32,58,.18)}
+.musica-textos small{font-size:13.5px;font-weight:600;color:#33406b}
+footer{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:18px;padding:14px 18px;font-size:13.5px;color:#2f3a5c}
+#creditos{opacity:1}
+#instalar{color:#f5f3ff}
+#instalar span{color:#cfc9ee}
+#instalar-nao{color:#cfc9ee;border-color:rgba(255,255,255,.35)}
+#regulador label span,#regulador small{color:#cfc9ee}
+#reg-fechar{color:#cfc9ee;border-color:rgba(255,255,255,.35)}
+@media (max-width:400px){.icone{width:48px;height:48px}.icone svg{width:27px;height:27px}}

@@ -7,9 +7,9 @@ const ICONES_VALIDOS = ["whatsapp", "shopee", "amazon", "mercadolivre", "instagr
 
 /* Ícones SVG próprios, simples e genéricos (sem logotipos de marcas). */
 const ICONES = {
-  whatsapp: '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8.8c.3-.7 1.2-.7 1.5 0l.5 1.2c.1.4 0 .8-.3 1.1.8 1.4 1.9 2.5 3.3 3.3.3-.3.7-.4 1.1-.3l1.2.5c.7.3.7 1.2 0 1.5-3.9 1.9-9-3.4-7.3-7.3Z" fill="currentColor"/>',
-  shopee: '<path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10V6a3 3 0 0 1 6 0v4" fill="none" stroke="currentColor" stroke-width="1.8"/>',
-  amazon: '<path d="M4 8.5 12 5l8 3.5v7L12 19l-8-3.5v-7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 8.5 12 12l8-3.5M12 12v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  whatsapp: '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.5 8.8c.3-.7 1.2-.7 1.5 0l.5 1.2c.1.4 0 .8-.3 1.1.8 1.4 1.9 2.5 3.3 3.3.3-.3.7-.4 1.1-.3l1.2.5c.7.3.7 1.2 0 1.5-3.9 1.9-9-3.4-7.3-7.3Z" fill="currentColor"/>',
+  shopee: '<path d="M5.5 8h13l-1.1 12.5H6.6L5.5 8Z" fill="currentColor"/><path d="M9 10.5V6.8a3 3 0 0 1 6 0v3.7" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="17.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#EE4D2D" font-family="inherit">S</text>',
+  amazon: '<text x="12" y="15.5" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor" font-family="inherit">a</text><path d="M4.5 17.5c4.8 2.6 10.2 2.6 14.2-.4" fill="none" stroke="#FF9900" stroke-width="2.1" stroke-linecap="round"/><path d="m17.2 15.4 2.1 1.4-2.4.7" fill="none" stroke="#FF9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   mercadolivre: '<circle cx="9" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/><path d="M3 4h2l2.4 11h10.2L20 8H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
   instagram: '<rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/>',
   telegram: '<path d="M21 4 3.5 11l5 2 2 6 3-4 5 4L21 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
@@ -70,7 +70,7 @@ function montarLink(link) {
   }
 
   const icone = document.createElement("span");
-  icone.className = "icone";
+  icone.className = "icone icone-" + (ICONES_VALIDOS.includes(link.icone) ? link.icone : "outro");
   const miniatura = fotoSegura(link.imagem);
   if (miniatura) {
     const img = document.createElement("img");
