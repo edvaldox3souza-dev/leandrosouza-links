@@ -44,12 +44,9 @@ collections:
               - name: tema
                 label: Tema da página
                 widget: select
-                default: petroleo-ambar
+                default: aurora
                 options:
-                  - { label: "Verde-petróleo e âmbar", value: petroleo-ambar }
-                  - { label: "Grafite e dourado", value: grafite-dourado }
-                  - { label: "Azul-noite", value: azul-noite }
-                  - { label: "Claro elegante", value: claro-elegante }
+                  - { label: "Aurora violeta e ciano (paleta única)", value: aurora }
           - name: links
             label: Links
             label_singular: Link
