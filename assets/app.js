@@ -2,7 +2,7 @@
 /* Página de links do Leandro — dados vêm de data/content.json (editável no /admin).
    Segurança: todo texto entra via textContent (sem HTML) e URL só https:. */
 
-const TEMAS_VALIDOS = ["petroleo-ambar", "grafite-dourado", "azul-noite", "claro-elegante"];
+const TEMAS_VALIDOS = ["aurora"]; // paleta única aprovada pelo Leandro
 const ICONES_VALIDOS = ["whatsapp", "shopee", "amazon", "mercadolivre", "instagram", "telegram", "youtube", "site", "outro"];
 
 /* Ícones SVG próprios, simples e genéricos (sem logotipos de marcas). */

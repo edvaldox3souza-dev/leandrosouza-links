@@ -5,9 +5,6 @@
   --fundo:#070714;--texto:#f5f3ff;--suave:#b9b3d9;--cartao:rgba(255,255,255,.06);
   --borda:rgba(255,255,255,.14);--destaque:#7c5cff;--destaque2:#00d4ff;--selo:#ffd166;
 }
-html[data-tema="grafite-dourado"]{--destaque:#d4af37;--destaque2:#ff8c42;--fundo:#0d0b08}
-html[data-tema="azul-noite"]{--destaque:#2563eb;--destaque2:#06b6d4;--fundo:#050b1d}
-html[data-tema="claro-elegante"]{--fundo:#f4f1ea;--texto:#1c1a26;--suave:#5c5770;--cartao:rgba(255,255,255,.65);--borda:rgba(28,26,38,.12)}
 body{
   font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
   background:var(--fundo);color:var(--texto);min-height:100dvh;overflow-x:hidden;
