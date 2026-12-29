@@ -106,7 +106,8 @@ function renderizar(dados) {
   const tema = TEMAS_VALIDOS.includes(perfil.tema) ? perfil.tema : TEMAS_VALIDOS[0];
   document.documentElement.dataset.tema = tema;
   const fundo = fotoSegura(perfil.fundo);
-  if (fundo) document.body.style.backgroundImage = "linear-gradient(rgba(5,5,18,.12),rgba(5,5,18,.34)),url(\"" + fundo.replace(/"/g, "") + "\")";
+  if (fundo) document.getElementById("fundo").style.backgroundImage = "url(\"" + fundo.replace(/"/g, "") + "\")";
+  aplicarPadraoFundo(perfil);
 
   document.getElementById("nome").textContent = textoSeguro(perfil.nome, 60) || "Leandro Souza";
   document.getElementById("bio").textContent = textoSeguro(perfil.bio, 160);
@@ -253,6 +254,52 @@ function prepararMusica(cfg) {
   }, { once: true });
 }
 
+/* Regulador de fundo: mesma foto, de noite a dia (brilho/cor/véu). */
+const REG_PADRAO = { brilho: 115, cor: 0, veu: 22 };
+function aplicarRegulagem(r) {
+  const raiz = document.documentElement.style;
+  raiz.setProperty("--fundo-brilho", (r.brilho / 100).toFixed(2));
+  raiz.setProperty("--fundo-cor", r.cor + "deg");
+  raiz.setProperty("--fundo-veu", (r.veu / 100).toFixed(2));
+  document.getElementById("reg-brilho").value = r.brilho;
+  document.getElementById("reg-cor").value = r.cor;
+  document.getElementById("reg-veu").value = r.veu;
+  document.getElementById("reg-brilho-valor").textContent = r.brilho + "%";
+  document.getElementById("reg-cor-valor").textContent = r.cor + "°";
+  document.getElementById("reg-veu-valor").textContent = r.veu + "%";
+}
+function regulagemSalva() {
+  try { return { ...REG_PADRAO, ...JSON.parse(localStorage.getItem("regulagem-fundo") || "{}") }; }
+  catch { return { ...REG_PADRAO }; }
+}
+function aplicarPadraoFundo(perfil) {
+  if (localStorage.getItem("regulagem-fundo")) return; // escolha da pessoa neste aparelho vence
+  const r = { ...REG_PADRAO };
+  if (Number(perfil.brilho_fundo)) r.brilho = Math.min(190, Math.max(60, Number(perfil.brilho_fundo)));
+  if (Number.isFinite(Number(perfil.veu_fundo)) && perfil.veu_fundo !== undefined && perfil.veu_fundo !== "") r.veu = Math.min(70, Math.max(0, Number(perfil.veu_fundo)));
+  aplicarRegulagem(r);
+}
+function prepararRegulador() {
+  aplicarRegulagem(regulagemSalva());
+  const caixa = document.getElementById("regulador");
+  document.getElementById("regular-abrir").addEventListener("click", () => { caixa.hidden = !caixa.hidden; });
+  document.getElementById("reg-fechar").addEventListener("click", () => { caixa.hidden = true; });
+  const ler = () => ({
+    brilho: Number(document.getElementById("reg-brilho").value),
+    cor: Number(document.getElementById("reg-cor").value),
+    veu: Number(document.getElementById("reg-veu").value)
+  });
+  ["reg-brilho", "reg-cor", "reg-veu"].forEach((id) =>
+    document.getElementById(id).addEventListener("input", () => {
+      const r = ler(); aplicarRegulagem(r);
+      localStorage.setItem("regulagem-fundo", JSON.stringify(r));
+    }));
+  const preset = (r) => { aplicarRegulagem(r); localStorage.setItem("regulagem-fundo", JSON.stringify(r)); };
+  document.getElementById("reg-noite").addEventListener("click", () => preset({ brilho: 85, cor: 0, veu: 38 }));
+  document.getElementById("reg-entardecer").addEventListener("click", () => preset({ brilho: 125, cor: -12, veu: 18 }));
+  document.getElementById("reg-dia").addEventListener("click", () => preset({ brilho: 175, cor: -22, veu: 4 }));
+}
+
 /* PWA: registra o service worker e pergunta se quer instalar o app. */
 let conviteInstalacao = null;
 function prepararPwa() {
@@ -292,6 +339,7 @@ if (typeof document !== "undefined") {
     iniciar();
     prepararPwa();
     prepararReflexo();
+    prepararRegulador();
   });
 }
 if (typeof module !== "undefined" && module.exports) {

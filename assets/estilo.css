@@ -157,3 +157,20 @@ a.cartao:hover .selo-link{transform:translate(2px,-2px)}
 /* Foto de fundo premium (aurora) com véu escuro para leitura */
 body{background-image:linear-gradient(rgba(5,5,18,.12),rgba(5,5,18,.34)),url("fundo-salvador.webp");background-size:cover;background-position:center top;background-attachment:fixed;background-repeat:no-repeat}
 @media (max-width:640px){body{background-attachment:scroll}}
+
+/* Fundo regulável: mesma foto, de noite a dia */
+:root{--fundo-brilho:1.15;--fundo-cor:0deg;--fundo-veu:.22}
+body{background-image:none}
+#fundo{position:fixed;inset:0;z-index:0;background-image:url("fundo-salvador.webp");background-size:cover;background-position:center top;background-repeat:no-repeat;filter:brightness(var(--fundo-brilho)) saturate(1.12) hue-rotate(var(--fundo-cor));transition:filter .25s ease}
+#ceu{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(5,5,18,var(--fundo-veu)),rgba(5,5,18,calc(var(--fundo-veu) + .16)))}
+main{z-index:1}
+#regular-abrir{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:11;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);cursor:pointer;font-size:19px;color:#fff;background:rgba(16,14,34,.82);backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#regulador{position:fixed;left:14px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:11;width:min(320px,calc(100vw - 28px));padding:16px;border-radius:18px;color:#fff;background:rgba(14,12,32,.92);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);box-shadow:0 18px 44px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:12px}
+#regulador[hidden]{display:none}
+#regulador label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}
+#regulador label span{color:var(--suave);font-weight:600}
+#regulador input[type=range]{width:100%;accent-color:var(--destaque)}
+.regulador-acoes{display:flex;gap:8px;flex-wrap:wrap}
+.regulador-acoes button{flex:1;padding:9px 6px;border-radius:999px;cursor:pointer;font-weight:800;font-size:12.5px;color:#fff;background:linear-gradient(120deg,var(--destaque),var(--destaque2));border:none}
+#reg-fechar{background:transparent;border:1px solid var(--borda);color:var(--suave)}
+#regulador small{color:var(--suave);font-size:11.5px;line-height:1.5}
