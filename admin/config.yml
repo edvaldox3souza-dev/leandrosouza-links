@@ -79,6 +79,29 @@ collections:
               - { name: ativo, label: "Link ativo (clicável)?", widget: boolean, default: false, hint: "Só ligue depois de colar o endereço real." }
               - { name: mostrar_em_breve, label: "Mostrar como em breve enquanto inativo?", widget: boolean, default: true }
               - { name: publi, label: "É link de afiliado (#publi)?", widget: boolean, default: false }
+              - { name: imagem, label: "Foto do produto (miniatura)", widget: image, required: false, hint: "Opcional: foto quadrada aparece no lugar do ícone." }
+              - { name: mostrar_a_partir_de, label: "Mostrar a partir de", widget: datetime, required: false, hint: "Opcional: agendamento de oferta com prazo." }
+              - { name: mostrar_ate, label: "Mostrar até", widget: datetime, required: false }
+          - name: musica
+            label: Música no topo da página
+            widget: object
+            hint: "Cole links do YouTube. A barra aparece no topo e toca quando a pessoa toca no play (regra do navegador e do YouTube)."
+            fields:
+              - { name: ativo, label: "Mostrar barra de música?", widget: boolean, default: true }
+              - { name: titulo, label: Título da barra, widget: string, default: "Música do momento" }
+              - name: musicas
+                label: Músicas (playlist)
+                label_singular: Música
+                widget: list
+                hint: "Arraste para reordenar. Cole o link do vídeo do YouTube."
+                fields:
+                  - { name: titulo, label: Nome da música, widget: string, required: false }
+                  - name: url
+                    label: Link do YouTube
+                    widget: string
+                    pattern: ["^https://(www\\.)?(youtube\\.com|youtu\\.be)/.+", "Cole um link do YouTube (youtube.com ou youtu.be)"]
+              - { name: repetir, label: "Repetir a playlist?", widget: boolean, default: true }
+              - { name: volume, label: "Volume inicial (0 a 100)", widget: number, default: 70, min: 0, max: 100, value_type: int }
           - name: rodape
             label: Rodapé
             widget: object
