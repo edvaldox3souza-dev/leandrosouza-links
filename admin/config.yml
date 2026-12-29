@@ -1,0 +1,90 @@
+# Painel admin da página de links do Leandro — Sveltia CMS
+# Antes de publicar: troque o repo abaixo pelo repositório GitHub real do projeto.
+# NUNCA coloque senha/token neste arquivo.
+
+backend:
+  name: github
+  repo: edvaldox3souza-dev/leandrosouza-links
+  branch: main
+  # Formas de login (escolha UMA na publicação; detalhe no README):
+  # 1) Token pessoal do GitHub: nada a configurar aqui; na tela de login, use
+  #    "Sign in with Access Token" e cole um token fine-grained só deste repo.
+  # 2) OAuth via Worker: publique o worker oficial de autenticação do Sveltia
+  #    no Cloudflare (grátis) e descomente a linha base_url abaixo.
+  # 3) Usuário e senha (Sveltia Additions): publique o Additions no seu
+  #    Cloudflare Workers (grátis) e siga a documentação dele.
+  # base_url: https://TROCAR-WORKER-DE-AUTENTICACAO.workers.dev
+
+locale: pt
+site_url: https://leandrosouza.eu.org
+display_url: https://leandrosouza.eu.org
+media_folder: assets/uploads
+public_folder: /assets/uploads
+publish_mode: simple
+
+collections:
+  - name: pagina
+    label: Página de links
+    files:
+      - name: conteudo
+        label: Perfil, links e rodapé
+        file: data/content.json
+        format: json
+        fields:
+          - name: perfil
+            label: Perfil
+            widget: object
+            fields:
+              - { name: nome, label: Nome, widget: string, default: "Leandro Souza" }
+              - { name: bio, label: Bio curta, widget: text, hint: "Uma frase curta abaixo do nome." }
+              - { name: cidade, label: Cidade, widget: string, required: false }
+              - { name: selo, label: Selo, widget: string, required: false, hint: "Ex.: Links atualizados" }
+              - { name: iniciais, label: Iniciais do avatar, widget: string, default: "LS", hint: "Aparecem quando não há foto." }
+              - { name: foto, label: Foto, widget: image, required: false, hint: "Foto quadrada, de preferência. Sem foto, aparecem as iniciais." }
+              - name: tema
+                label: Tema da página
+                widget: select
+                default: petroleo-ambar
+                options:
+                  - { label: "Verde-petróleo e âmbar", value: petroleo-ambar }
+                  - { label: "Grafite e dourado", value: grafite-dourado }
+                  - { label: "Azul-noite", value: azul-noite }
+                  - { label: "Claro elegante", value: claro-elegante }
+          - name: links
+            label: Links
+            label_singular: Link
+            widget: list
+            hint: "Arraste para reordenar. Link desligado ou sem endereço https aparece como em breve (se marcado) e não é clicável."
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: descricao, label: Descrição curta, widget: string, required: false }
+              - name: url
+                label: Endereço do link (https)
+                widget: string
+                required: false
+                pattern: ["^https://.+", "Use um endereço começando com https://"]
+                hint: "Cole o link real. Deixe vazio enquanto não tiver o link."
+              - name: icone
+                label: Ícone
+                widget: select
+                default: outro
+                options:
+                  - { label: WhatsApp, value: whatsapp }
+                  - { label: Shopee, value: shopee }
+                  - { label: Amazon, value: amazon }
+                  - { label: Mercado Livre, value: mercadolivre }
+                  - { label: Instagram, value: instagram }
+                  - { label: Telegram, value: telegram }
+                  - { label: YouTube, value: youtube }
+                  - { label: Site, value: site }
+                  - { label: Outro, value: outro }
+              - { name: destaque, label: "Botão em destaque?", widget: boolean, default: false }
+              - { name: ativo, label: "Link ativo (clicável)?", widget: boolean, default: false, hint: "Só ligue depois de colar o endereço real." }
+              - { name: mostrar_em_breve, label: "Mostrar como em breve enquanto inativo?", widget: boolean, default: true }
+              - { name: publi, label: "É link de afiliado (#publi)?", widget: boolean, default: false }
+          - name: rodape
+            label: Rodapé
+            widget: object
+            fields:
+              - { name: aviso, label: Aviso de transparência, widget: text }
+              - { name: creditos, label: Créditos, widget: string, required: false }
