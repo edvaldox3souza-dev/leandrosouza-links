@@ -179,3 +179,23 @@ main{z-index:1}
 .cartao{background:linear-gradient(135deg,rgba(10,16,44,.62),rgba(10,16,44,.45) 45%,rgba(10,16,44,.55));border-color:rgba(255,255,255,.35)}
 #musica{background:linear-gradient(135deg,rgba(10,16,44,.62),rgba(10,16,44,.45))}
 h1,#cidade,#bio,footer{text-shadow:0 2px 14px rgba(0,20,60,.55),0 1px 3px rgba(0,20,60,.6)}
+
+/* Fundo claro de ofertas (foto do Leandro) + textos escuros legíveis */
+:root{--texto:#17203a;--suave:#4c5878;--fundo-brilho:1;--fundo-veu:0}
+#fundo{background-image:url("fundo-ofertas.webp");background-size:560px auto;background-repeat:repeat;background-position:center top}
+#ceu{background:linear-gradient(rgba(255,255,255,var(--fundo-veu)),rgba(255,255,255,calc(var(--fundo-veu) + .08)))}
+body::before,body::after{display:none}
+h1{color:#131b33}
+#cidade,#bio{color:#3d4a6e;font-weight:600}
+h1,#cidade,#bio,footer{text-shadow:0 1px 0 rgba(255,255,255,.85)}
+#selo{color:#8a5a00;background:rgba(255,209,102,.28);border-color:rgba(180,120,0,.45)}
+.cartao{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.72));border:1px solid rgba(23,32,58,.14);color:var(--texto);box-shadow:0 12px 30px rgba(23,32,58,.14),inset 0 1px 0 rgba(255,255,255,.9)}
+.cartao.destaque{background:linear-gradient(120deg,rgba(124,92,255,.20),rgba(0,212,255,.18),rgba(255,255,255,.85));border-color:rgba(124,92,255,.45)}
+.textos strong{color:#131b33}
+.textos small{color:#4c5878}
+.selo-link{color:#66739a}
+.cartao.destaque .selo-link{color:#8a5a00}
+#musica{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.75));border-color:rgba(23,32,58,.14);color:var(--texto)}
+.musica-textos small{color:#4c5878}
+footer{color:#3d4a6e;font-weight:600}
+#status{color:#3d4a6e}
