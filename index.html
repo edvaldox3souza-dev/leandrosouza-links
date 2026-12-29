@@ -12,7 +12,7 @@
   <meta property="og:title" content="Leandro Souza — Ofertas e links">
   <meta property="og:description" content="Ofertas selecionadas e meus links em um só lugar.">
   <meta property="og:url" content="https://leandrosouza.eu.org/">
-  <meta property="og:image" content="https://leandrosouza.eu.org/assets/og.svg">
+  <meta property="og:image" content="https://leandrosouza.eu.org/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -26,6 +26,12 @@
 </head>
 <body>
   <main>
+    <section id="musica" hidden aria-label="Música da página">
+      <img id="musica-capa" alt="" width="96" height="54">
+      <div class="musica-textos"><strong id="musica-titulo">Música do momento</strong><small id="musica-dica">Toque para ouvir</small></div>
+      <button id="musica-play" type="button" aria-label="Tocar música">▶</button>
+      <div id="musica-player"></div>
+    </section>
     <div id="avatar" aria-hidden="true">LS</div>
     <h1 id="nome">Leandro Souza</h1>
     <p id="cidade">Salvador · BA</p>
