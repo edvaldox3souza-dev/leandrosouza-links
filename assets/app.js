@@ -106,7 +106,7 @@ function renderizar(dados) {
   const tema = TEMAS_VALIDOS.includes(perfil.tema) ? perfil.tema : TEMAS_VALIDOS[0];
   document.documentElement.dataset.tema = tema;
   const fundo = fotoSegura(perfil.fundo);
-  if (fundo) document.body.style.backgroundImage = "linear-gradient(rgba(5,5,18,.42),rgba(5,5,18,.62)),url(\"" + fundo.replace(/"/g, "") + "\")";
+  if (fundo) document.body.style.backgroundImage = "linear-gradient(rgba(5,5,18,.12),rgba(5,5,18,.34)),url(\"" + fundo.replace(/"/g, "") + "\")";
 
   document.getElementById("nome").textContent = textoSeguro(perfil.nome, 60) || "Leandro Souza";
   document.getElementById("bio").textContent = textoSeguro(perfil.bio, 160);

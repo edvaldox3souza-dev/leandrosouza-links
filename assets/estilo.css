@@ -155,5 +155,5 @@ a.cartao:hover .selo-link{transform:translate(2px,-2px)}
 #musica.tocando #musica-capa,#musica.tocando .musica-textos{display:none}
 
 /* Foto de fundo premium (aurora) com véu escuro para leitura */
-body{background-image:linear-gradient(rgba(5,5,18,.42),rgba(5,5,18,.62)),url("fundo-salvador.webp");background-size:cover;background-position:center top;background-attachment:fixed;background-repeat:no-repeat}
+body{background-image:linear-gradient(rgba(5,5,18,.12),rgba(5,5,18,.34)),url("fundo-salvador.webp");background-size:cover;background-position:center top;background-attachment:fixed;background-repeat:no-repeat}
 @media (max-width:640px){body{background-attachment:scroll}}
