@@ -1,5 +1,5 @@
 /* Service worker da página do Leandro — cache da frente, links sempre frescos. */
-const CACHE = "leandro-links-v1";
+const CACHE = "leandro-links-v2";
 const ARQUIVOS = ["/", "/index.html", "/assets/estilo.css", "/assets/app.js", "/manifest.webmanifest", "/assets/icon-192.png", "/assets/icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
