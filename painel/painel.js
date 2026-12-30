@@ -91,11 +91,17 @@ $("add-link").onclick = () => $("links").append(campoLink({ titulo: "", descrica
 $("salvar").onclick = async () => {
   try {
     conteudo.perfil = { ...conteudo.perfil, nome: $("p-nome").value, cidade: $("p-cidade").value, selo: $("p-selo").value, bio: $("p-bio").value, mostrar_qr: $("p-qr").checked };
-    conteudo.links = [...$("links").children].map(d => d._ler());
+    conteudo.links = [...$("links").children].map(d => d._ler()).map(l => {
+      let u = (l.url || "").trim();
+      if (u && !/^https:\/\//i.test(u)) u = "https://" + u.replace(/^http:\/\//i, "");
+      // Causa raiz do "não salvou a URL": link com endereço mas "Ativo" desmarcado
+      // continuava "em breve" e parecia não salvo. Com URL, ativa sozinho.
+      return { ...l, url: u, ativo: u ? true : l.ativo, mostrar_em_breve: u ? false : l.mostrar_em_breve };
+    });
     conteudo.musica = { ativo: $("m-ativo").checked, titulo: $("m-titulo").value, volume: Number($("m-volume").value) || 70, repetir: $("m-repetir").checked,
       musicas: $("m-lista").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const [t, u] = l.split("|").map(s => (s || "").trim()); return { titulo: t, url: u }; }) };
     await api("content", { method: "PUT", body: JSON.stringify(conteudo) });
-    msg("Salvo e publicado ✅ A página já está atualizada.");
+    msg("Salvo e publicado ✅ " + conteudo.links.filter(l => l.url).length + " link(s) com endereço ativo(s). Recarregue a página para ver.");
   } catch (e) { msg(e.message, true); }
 };
 $("iniciar-2fa").onclick = async () => {
