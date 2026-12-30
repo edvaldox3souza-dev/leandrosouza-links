@@ -99,7 +99,10 @@ $("salvar").onclick = async () => {
       return { ...l, url: u, ativo: u ? true : l.ativo, mostrar_em_breve: u ? false : l.mostrar_em_breve };
     });
     conteudo.musica = { ativo: $("m-ativo").checked, titulo: $("m-titulo").value, volume: Number($("m-volume").value) || 70, repetir: $("m-repetir").checked,
-      musicas: $("m-lista").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const [t, u] = l.split("|").map(s => (s || "").trim()); return { titulo: t, url: u }; }) };
+      musicas: $("m-lista").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
+        if (!l.includes("|")) return { titulo: "Música do momento", url: l };
+        const [t, u] = l.split("|").map(s => (s || "").trim()); return { titulo: t, url: u };
+      }) };
     await api("content", { method: "PUT", body: JSON.stringify(conteudo) });
     msg("Salvo e publicado ✅ " + conteudo.links.filter(l => l.url).length + " link(s) com endereço ativo(s). Recarregue a página para ver.");
   } catch (e) { msg(e.message, true); }
