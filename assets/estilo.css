@@ -257,3 +257,17 @@ footer{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius
 /* SoundCloud/MP3: só o player da música, sem play grande nosso */
 #musica.so-audio #musica-play,#musica.so-audio #musica-capa,#musica.so-audio .musica-textos{display:none}
 #musica.so-audio #musica-player iframe{width:100%;aspect-ratio:auto;height:80px}
+
+/* Player LS discreto e bonito (controla o SoundCloud por trás) */
+#musica.so-audio{padding:10px 14px}
+#player-ls{display:flex;align-items:center;gap:12px;width:100%}
+#player-ls[hidden]{display:none}
+#pls-play,#pls-proxima{flex:0 0 auto;border:none;cursor:pointer;color:#fff;border-radius:50%}
+#pls-play{width:46px;height:46px;font-size:17px;background:linear-gradient(135deg,#5b3df0,#0077b6);box-shadow:0 8px 20px rgba(91,61,240,.35)}
+#pls-proxima{width:38px;height:38px;font-size:15px;background:rgba(23,32,58,.12);color:#17203a}
+.pls-meio{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;text-align:left}
+.pls-meio strong{font-size:15px;color:#0f1730;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pls-meio small{font-size:12.5px;font-weight:600;color:#4c5878}
+.pls-barra{height:5px;border-radius:99px;background:rgba(23,32,58,.14);overflow:hidden}
+#pls-progresso{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5b3df0,#00a6d6);transition:width .5s linear}
+#musica.so-audio #musica-player{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}

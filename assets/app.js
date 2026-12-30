@@ -284,16 +284,43 @@ function prepararMusica(cfg) {
         const scItens = itens.filter((m) => m.soundcloud);
         if (scItens.length >= 1) {
           let atual = 0;
+          const caixaLs = document.getElementById("player-ls");
+          caixaLs.hidden = false;
+          const btnPlay = document.getElementById("pls-play");
+          const tituloLs = document.getElementById("pls-titulo");
+          const dicaLs = document.getElementById("pls-dica");
+          const progLs = document.getElementById("pls-progresso");
+          const nomes = scItens.map((m) => m.titulo || "Música — Era");
+          tituloLs.textContent = nomes[0];
           const api = document.createElement("script");
           api.src = "https://w.soundcloud.com/player/api.js";
           api.onload = () => {
             const widget = window.SC.Widget(f);
-            widget.bind(window.SC.Widget.Events.READY, () => widget.play());
+            let tocando = false;
+            const tocar = () => widget.play();
+            widget.bind(window.SC.Widget.Events.READY, tocar);
             ["pointerdown","touchstart","keydown"].forEach((ev) =>
-              window.addEventListener(ev, () => widget.play(), { once: true, passive: true }));
+              window.addEventListener(ev, tocar, { once: true, passive: true }));
+            widget.bind(window.SC.Widget.Events.PLAY, () => {
+              tocando = true; btnPlay.textContent = "⏸"; dicaLs.textContent = "Tocando agora · playlist Era";
+            });
+            widget.bind(window.SC.Widget.Events.PAUSE, () => {
+              tocando = false; btnPlay.textContent = "▶"; dicaLs.textContent = "Pausado · toque para ouvir";
+            });
+            widget.bind(window.SC.Widget.Events.PLAY_PROGRESS, (e) => {
+              progLs.style.width = Math.round((e.relativePosition || 0) * 100) + "%";
+            });
+            btnPlay.onclick = () => (tocando ? widget.pause() : widget.play());
+            document.getElementById("pls-proxima").onclick = () => {
+              atual = (atual + 1) % scItens.length;
+              tituloLs.textContent = nomes[atual]; progLs.style.width = "0";
+              widget.load(scItens[atual].soundcloud, { auto_play: true, visual: false,
+                hide_related: true, show_comments: false, show_user: false });
+            };
             widget.bind(window.SC.Widget.Events.FINISH, () => {
               atual = (atual + 1) % scItens.length;
               if (atual === 0 && !cfg.repetir) return;
+              tituloLs.textContent = nomes[atual]; progLs.style.width = "0";
               widget.load(scItens[atual].soundcloud, { auto_play: true, visual: false,
                 hide_related: true, show_comments: false, show_user: false });
             });
