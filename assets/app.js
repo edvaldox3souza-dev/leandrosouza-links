@@ -279,6 +279,23 @@ function prepararMusica(cfg) {
         f.allow = "autoplay"; f.width = "100%"; f.height = "80"; f.style.border = "0";
         document.getElementById("musica-player").replaceChildren(f);
         player = f;
+        // Playlist: ao terminar uma faixa, carrega a próxima (e repete).
+        const scItens = itens.filter((m) => m.soundcloud);
+        if (scItens.length > 1) {
+          let atual = 0;
+          const api = document.createElement("script");
+          api.src = "https://w.soundcloud.com/player/api.js";
+          api.onload = () => {
+            const widget = window.SC.Widget(f);
+            widget.bind(window.SC.Widget.Events.FINISH, () => {
+              atual = (atual + 1) % scItens.length;
+              if (atual === 0 && !cfg.repetir) return;
+              widget.load(scItens[atual].soundcloud, { auto_play: true, visual: false,
+                hide_related: true, show_comments: false, show_user: false });
+            });
+          };
+          document.head.appendChild(api);
+        }
       }
       caixa.classList.add("tocando");
       return;
