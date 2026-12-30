@@ -270,6 +270,7 @@ footer{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius
 .pls-meio small{font-size:12.5px;font-weight:600;color:#4c5878}
 .pls-barra{height:5px;border-radius:99px;background:rgba(23,32,58,.14);overflow:hidden}
 #pls-progresso{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5b3df0,#00a6d6);transition:width .5s linear}
-#musica.so-audio{position:relative}
-#musica.so-audio #musica-player{position:absolute;inset:0;overflow:hidden;opacity:.01}
-#musica.so-audio #musica-player iframe{position:absolute;left:-6px;top:-14px;width:640px;height:80px}
+#musica.so-audio #musica-player{order:-1;flex:0 0 52px;width:52px;height:52px;overflow:hidden;border-radius:50%}
+#musica.so-audio #musica-player iframe{width:640px;height:80px;margin:-14px 0 0 -8px}
+#musica.so-audio #pls-play{display:none}
+#musica.so-audio #player-ls{flex:1}
