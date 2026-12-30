@@ -297,12 +297,9 @@ function prepararMusica(cfg) {
           api.onload = () => {
             const widget = window.SC.Widget(f);
             let tocando = false;
-            // Systematic: som automático é bloqueado p/ visitante novo;
-            // entra tocando mudo e o 1º toque liga o volume no máximo.
-            const tocar = () => { widget.setVolume(0); widget.play(); };
-            const ligarVolume = () => { widget.setVolume(100); widget.play(); };
-            ["pointerdown","touchstart","keydown"].forEach((ev) =>
-              window.addEventListener(ev, ligarVolume, { once: true, passive: true }));
+            // Volume sempre no máximo: sem truque de mudo (causava
+            // "tocando sem som" fora do Chrome).
+            const tocar = () => { widget.setVolume(100); widget.play(); };
             widget.bind(window.SC.Widget.Events.READY, tocar);
             ["pointerdown","touchstart","keydown"].forEach((ev) =>
               window.addEventListener(ev, tocar, { once: true, passive: true }));
