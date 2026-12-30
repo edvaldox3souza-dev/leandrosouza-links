@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel — Leandro Souza Links</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f4f6fb;color:#131b33}
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:26px}h2{font-size:19px;margin:28px 0 10px}
+.cartao{background:#fff;border:1px solid #dde3f0;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(19,27,51,.07)}
+label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid #c6cfe2;border-radius:12px;font-size:16px;background:#fff}
+button{padding:13px 20px;border:0;border-radius:999px;background:linear-gradient(120deg,#5b3df0,#0077b6);color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin:8px 6px 0 0}
+button.sec{background:#eef1f8;color:#131b33}
+button.perigo{background:#c0392b}
+.linha{display:flex;gap:10px;flex-wrap:wrap}.linha>*{flex:1}
+.check{display:flex;align-items:center;gap:9px;font-weight:700;margin:12px 0}.check input{width:22px;height:22px}
+#msg{font-weight:800;margin:14px 0}.erro{color:#c0392b}.ok{color:#128c7e}
+small{color:#4c5878;font-weight:600}
+.link-item{border-top:2px solid #eef1f8;padding-top:8px;margin-top:14px}
+[hidden]{display:none!important}
+code{background:#eef1f8;padding:3px 8px;border-radius:8px;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<h1>🔐 Painel do Leandro</h1>
+<p id="msg" role="status"></p>
+
+<section id="tela-login" class="cartao" hidden>
+  <h2 id="login-titulo">Entrar</h2>
+  <p><small id="login-dica"></small></p>
+  <label>Senha</label>
+  <input id="senha" type="password" autocomplete="current-password">
+  <div id="campo-2fa" hidden>
+    <label>Código 2FA (6 dígitos do app autenticador)</label>
+    <input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+  </div>
+  <button id="entrar" type="button">Entrar</button>
+</section>
+
+<section id="tela-admin" hidden>
+  <div class="cartao">
+    <h2>Perfil</h2>
+    <label>Nome</label><input id="p-nome">
+    <div class="linha"><div><label>Cidade</label><input id="p-cidade"></div><div><label>Selo</label><input id="p-selo"></div></div>
+    <label>Bio</label><textarea id="p-bio" rows="2"></textarea>
+    <label class="check"><input type="checkbox" id="p-qr"> Mostrar QR Code na página</label>
+  </div>
+
+  <div class="cartao">
+    <h2>Links</h2>
+    <div id="links"></div>
+    <button id="add-link" type="button" class="sec">+ Adicionar link</button>
+  </div>
+
+  <div class="cartao">
+    <h2>🎵 Música no topo</h2>
+    <label class="check"><input type="checkbox" id="m-ativo"> Música ativada</label>
+    <label>Título da barra</label><input id="m-titulo">
+    <label>Músicas — uma por linha: Nome | link do YouTube</label>
+    <textarea id="m-lista" rows="4" placeholder="Minha música | https://youtube.com/watch?v=..."></textarea>
+    <div class="linha">
+      <div><label>Volume (0–100)</label><input id="m-volume" type="number" min="0" max="100"></div>
+      <div><label class="check"><input type="checkbox" id="m-repetir"> Repetir lista</label></div>
+    </div>
+  </div>
+
+  <button id="salvar" type="button">💾 Salvar e publicar</button>
+  <a href="/" target="_blank"><button type="button" class="sec">Ver página</button></a>
+
+  <div class="cartao">
+    <h2>🛡️ Segurança — 2FA</h2>
+    <p><small id="estado-2fa"></small></p>
+    <div id="ativar-2fa">
+      <button id="iniciar-2fa" type="button" class="sec">Ativar 2FA</button>
+      <div id="passo-2fa" hidden>
+        <p><small>1) No Google Authenticator (ou similar), adicione uma conta com esta chave:</small></p>
+        <p><code id="segredo-2fa"></code></p>
+        <p><small>2) Digite o código de 6 dígitos que o app mostrar:</small></p>
+        <input id="codigo-2fa" inputmode="numeric" maxlength="6">
+        <button id="confirmar-2fa" type="button">Confirmar 2FA</button>
+      </div>
+    </div>
+    <div id="desativar-2fa" hidden>
+      <label>Sua senha (para desativar)</label>
+      <input id="senha-desativar" type="password">
+      <button id="btn-desativar-2fa" type="button" class="perigo">Desativar 2FA</button>
+    </div>
+    <h2>Trocar senha</h2>
+    <label>Senha atual</label><input id="senha-atual" type="password">
+    <label>Nova senha (mín. 8 caracteres)</label><input id="senha-nova" type="password">
+    <button id="trocar-senha" type="button" class="sec">Trocar senha</button>
+    <br><button id="sair" type="button" class="sec">Sair</button>
+  </div>
+</section>
+</main>
+<script src="painel.js"></script>
+</body>
+</html>
