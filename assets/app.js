@@ -237,7 +237,12 @@ function prepararMusica(cfg) {
   if (musicaPreparada) return;
   const caixa = document.getElementById("musica");
   const lista = Array.isArray(cfg.musicas) ? cfg.musicas : [];
-  const itens = lista.map((m) => ({ titulo: textoSeguro(m && m.titulo, 80), id: idYoutube(m && m.url) })).filter((m) => m.id);
+  // Aceita também música salva só com o link no campo título (painel antigo).
+  const itens = lista.map((m) => {
+    const id = idYoutube(m && m.url) || idYoutube(m && m.titulo);
+    const titulo = idYoutube(m && m.titulo) ? "" : textoSeguro(m && m.titulo, 80);
+    return { titulo, id };
+  }).filter((m) => m.id);
   if (cfg.ativo !== true || !itens.length) { caixa.hidden = true; return; }
   musicaPreparada = true;
   caixa.hidden = false;
