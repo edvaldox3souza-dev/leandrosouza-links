@@ -258,7 +258,10 @@ function prepararMusica(cfg) {
     window.onYouTubeIframeAPIReady = () => {
       new window.YT.Player("musica-player", {
         width: "100%", height: "270", videoId: itens[0].id,
-        playerVars: { playsinline: 1, rel: 0, playlist: itens.slice(1).map((m) => m.id).join(",") },
+        // Sem playlist vazia: playlist:"" faz o YouTube responder
+        // "Este vídeo não está disponível" mesmo em vídeo liberado.
+        playerVars: { playsinline: 1, rel: 0, origin: location.origin,
+          ...(itens.length > 1 ? { playlist: itens.slice(1).map((m) => m.id).join(",") } : {}) },
         events: {
           onReady: (e) => { e.target.setVolume(volume); e.target.playVideo(); },
           onStateChange: (e) => { if (cfg.repetir && e.data === window.YT.PlayerState.ENDED) e.target.playVideoAt(0); }
