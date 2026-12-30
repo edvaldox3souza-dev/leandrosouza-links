@@ -239,20 +239,50 @@ function prepararMusica(cfg) {
   const lista = Array.isArray(cfg.musicas) ? cfg.musicas : [];
   // Aceita também música salva só com o link no campo título (painel antigo).
   const itens = lista.map((m) => {
-    const id = idYoutube(m && m.url) || idYoutube(m && m.titulo);
+    const bruto = String((m && m.url) || "");
+    const id = idYoutube(bruto) || idYoutube(m && m.titulo);
     const titulo = idYoutube(m && m.titulo) ? "" : textoSeguro(m && m.titulo, 80);
-    return { titulo, id };
-  }).filter((m) => m.id);
+    let audio = "", soundcloud = "";
+    try {
+      const u = new URL(bruto);
+      if (u.protocol === "https:" && /\.(mp3|ogg|m4a|wav)(\?|$)/i.test(u.pathname + u.search)) audio = bruto;
+      if (u.protocol === "https:" && /(^|\.)soundcloud\.com$/.test(u.hostname)) soundcloud = bruto;
+    } catch {}
+    return { titulo, id, audio, soundcloud };
+  }).filter((m) => m.id || m.audio || m.soundcloud);
   if (cfg.ativo !== true || !itens.length) { caixa.hidden = true; return; }
   musicaPreparada = true;
   caixa.hidden = false;
   document.getElementById("musica-titulo").textContent = textoSeguro(cfg.titulo, 60) || itens[0].titulo || "Música do momento";
-  document.getElementById("musica-capa").src = "https://i.ytimg.com/vi/" + itens[0].id + "/hqdefault.jpg";
+  if (itens[0].id) document.getElementById("musica-capa").src = "https://i.ytimg.com/vi/" + itens[0].id + "/hqdefault.jpg";
   const volume = Math.min(100, Math.max(0, Number(cfg.volume) || 70));
   const ids = itens.map((m) => m.id);
   const dica = document.getElementById("musica-dica");
   let player = null, somLigado = false;
   function criarPlayer(mudo) {
+    const primeiro = itens[0];
+    if (primeiro.audio || primeiro.soundcloud) {
+      // Só áudio, sem vídeo: MP3 direto ou SoundCloud (barra de onda).
+      if (primeiro.audio) {
+        const a = document.createElement("audio");
+        a.src = primeiro.audio; a.autoplay = true; a.muted = mudo; a.volume = 1;
+        a.loop = !!cfg.repetir && itens.length === 1; a.controls = true;
+        a.style.width = "100%";
+        document.getElementById("musica-player").replaceChildren(a);
+        player = a;
+      } else {
+        const f = document.createElement("iframe");
+        f.src = "https://w.soundcloud.com/player/?" + new URLSearchParams({
+          url: primeiro.soundcloud, auto_play: "true", visual: "false",
+          hide_related: "true", show_comments: "false", show_user: "false" });
+        f.title = "Player de música do SoundCloud";
+        f.allow = "autoplay"; f.width = "100%"; f.height = "80"; f.style.border = "0";
+        document.getElementById("musica-player").replaceChildren(f);
+        player = f;
+      }
+      caixa.classList.add("tocando");
+      return;
+    }
     const params = new URLSearchParams({ autoplay: "1", playsinline: "1", rel: "0", enablejsapi: "1" });
     if (mudo) params.set("mute", "1");
     if (cfg.repetir) { params.set("loop", "1"); params.set("playlist", ids.join(",")); }
@@ -269,6 +299,7 @@ function prepararMusica(cfg) {
   function ligarSom() {
     if (somLigado || !player) return;
     somLigado = true;
+    if (player.tagName === "AUDIO") { player.muted = false; player.volume = 1; player.play().catch(() => {}); dica.textContent = "Tocando agora"; return; }
     // Handshake da API do YouTube: sem o "listening" antes, os comandos
     // são ignorados e o player para em vez de desmutar.
     const alvo = "https://www.youtube-nocookie.com";
