@@ -44,6 +44,7 @@ collections:
               - { name: fundo, label: "Foto de fundo da página", widget: image, required: false, hint: "Imagem vertical escura. Vazio usa a aurora padrão." }
               - { name: brilho_fundo, label: "Brilho do fundo (60 a 190)", widget: number, required: false, default: 115, min: 60, max: 190, value_type: int, hint: "85 = noite, 125 = entardecer, 175 = dia. A pessoa também regula no botão 🎚 da página." }
               - { name: veu_fundo, label: "Véu escuro do fundo (0 a 70)", widget: number, required: false, default: 22, min: 0, max: 70, value_type: int }
+              - { name: mostrar_qr, label: "Mostrar QR Code da página", widget: boolean, required: false, default: true }
               - name: tema
                 label: Tema da página
                 widget: select
