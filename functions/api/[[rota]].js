@@ -9,7 +9,7 @@ function json(obj, status = 200) {
 }
 async function pbkdf2(senha, saltB64) {
   const key = await crypto.subtle.importKey("raw", enc.encode(senha), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: unb64(saltB64), iterations: 120000 }, key, 256);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: unb64(saltB64), iterations: 100000 }, key, 256);
   return b64(bits);
 }
 async function hmac(segredo, texto) {
