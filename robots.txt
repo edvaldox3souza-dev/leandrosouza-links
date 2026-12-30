@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://leandrosouza.eu.org/sitemap.xml
+Sitemap: https://leandrosouza-links.pages.dev/sitemap.xml
