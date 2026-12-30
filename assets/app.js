@@ -166,9 +166,17 @@ function renderizar(dados) {
 async function iniciar() {
   const status = document.getElementById("status");
   try {
-    const resposta = await fetch("data/content.json", { cache: "no-cache" });
-    if (!resposta.ok) throw new Error("HTTP " + resposta.status);
-    renderizar(await resposta.json());
+    let dados = null;
+    try {
+      const rApi = await fetch("/api/content", { cache: "no-cache" });
+      if (rApi.ok) { const d = await rApi.json(); if (d && !d.vazio && d.perfil) dados = d; }
+    } catch { /* sem API: usa o arquivo */ }
+    if (!dados) {
+      const resposta = await fetch("data/content.json", { cache: "no-cache" });
+      if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+      dados = await resposta.json();
+    }
+    renderizar(dados);
     status.textContent = "";
   } catch (erro) {
     status.textContent = "Não foi possível carregar os links agora. Tente recarregar a página.";
