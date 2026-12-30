@@ -108,6 +108,7 @@ function renderizar(dados) {
   const fundo = fotoSegura(perfil.fundo);
   if (fundo) document.getElementById("fundo").style.backgroundImage = "url(\"" + fundo.replace(/"/g, "") + "\")";
   aplicarPadraoFundo(perfil);
+  document.getElementById("qr").hidden = perfil.mostrar_qr === false;
 
   document.getElementById("nome").textContent = textoSeguro(perfil.nome, 60) || "Leandro Souza";
   document.getElementById("bio").textContent = textoSeguro(perfil.bio, 160);
