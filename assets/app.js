@@ -262,6 +262,7 @@ function prepararMusica(cfg) {
   function criarPlayer(mudo) {
     const primeiro = itens[0];
     if (primeiro.audio || primeiro.soundcloud) {
+      caixa.classList.add("so-audio");
       // Só áudio, sem vídeo: MP3 direto ou SoundCloud (barra de onda).
       if (primeiro.audio) {
         const a = document.createElement("audio");
@@ -281,12 +282,15 @@ function prepararMusica(cfg) {
         player = f;
         // Playlist: ao terminar uma faixa, carrega a próxima (e repete).
         const scItens = itens.filter((m) => m.soundcloud);
-        if (scItens.length > 1) {
+        if (scItens.length >= 1) {
           let atual = 0;
           const api = document.createElement("script");
           api.src = "https://w.soundcloud.com/player/api.js";
           api.onload = () => {
             const widget = window.SC.Widget(f);
+            widget.bind(window.SC.Widget.Events.READY, () => widget.play());
+            ["pointerdown","touchstart","keydown"].forEach((ev) =>
+              window.addEventListener(ev, () => widget.play(), { once: true, passive: true }));
             widget.bind(window.SC.Widget.Events.FINISH, () => {
               atual = (atual + 1) % scItens.length;
               if (atual === 0 && !cfg.repetir) return;
