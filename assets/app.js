@@ -269,9 +269,13 @@ function prepararMusica(cfg) {
   function ligarSom() {
     if (somLigado || !player) return;
     somLigado = true;
-    player.contentWindow.postMessage(JSON.stringify({ event: "command", func: "unMute", args: [] }), "*");
-    player.contentWindow.postMessage(JSON.stringify({ event: "command", func: "setVolume", args: [volume] }), "*");
-    player.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
+    // Handshake da API do YouTube: sem o "listening" antes, os comandos
+    // são ignorados e o player para em vez de desmutar.
+    const alvo = "https://www.youtube-nocookie.com";
+    const enviar = (func, args) => player.contentWindow.postMessage(
+      JSON.stringify({ event: "command", func, args }), alvo);
+    player.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), alvo);
+    setTimeout(() => { enviar("unMute", []); enviar("setVolume", [volume]); enviar("playVideo", []); }, 350);
     dica.textContent = "Tocando agora";
   }
   // Automático ao entrar: o navegador só libera som automático para quem já
