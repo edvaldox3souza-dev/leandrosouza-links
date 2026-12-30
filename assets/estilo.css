@@ -151,7 +151,7 @@ a.cartao:hover .selo-link{transform:translate(2px,-2px)}
 #musica-play:hover{transform:scale(1.07)}
 #musica-play:active{transform:scale(.95)}
 #musica-player{flex:1 1 100%}
-#musica-player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block}
+#musica-player iframe{width:min(100%,300px);aspect-ratio:16/9;border:0;border-radius:14px;display:block;margin:0 auto}
 #musica.tocando #musica-capa,#musica.tocando .musica-textos{display:none}
 
 /* Foto de fundo premium (aurora) com véu escuro para leitura */

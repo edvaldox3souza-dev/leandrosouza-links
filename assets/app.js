@@ -249,13 +249,12 @@ function prepararMusica(cfg) {
   document.getElementById("musica-titulo").textContent = textoSeguro(cfg.titulo, 60) || itens[0].titulo || "Música do momento";
   document.getElementById("musica-capa").src = "https://i.ytimg.com/vi/" + itens[0].id + "/hqdefault.jpg";
   const volume = Math.min(100, Math.max(0, Number(cfg.volume) || 70));
-  document.getElementById("musica-play").addEventListener("click", () => {
-    caixa.classList.add("tocando");
-    document.getElementById("musica-dica").textContent = "Tocando agora";
-    // Iframe direto no clique: o gesto do toque autoriza o som.
-    // (Carregar a API antes perdia o gesto e exigia um segundo clique.)
-    const ids = itens.map((m) => m.id);
-    const params = new URLSearchParams({ autoplay: "1", playsinline: "1", rel: "0" });
+  const ids = itens.map((m) => m.id);
+  const dica = document.getElementById("musica-dica");
+  let player = null, somLigado = false;
+  function criarPlayer(mudo) {
+    const params = new URLSearchParams({ autoplay: "1", playsinline: "1", rel: "0", enablejsapi: "1" });
+    if (mudo) params.set("mute", "1");
     if (cfg.repetir) { params.set("loop", "1"); params.set("playlist", ids.join(",")); }
     else if (ids.length > 1) params.set("playlist", ids.slice(1).join(","));
     const f = document.createElement("iframe");
@@ -263,9 +262,31 @@ function prepararMusica(cfg) {
     f.title = "Player de música do YouTube";
     f.allow = "autoplay; encrypted-media; picture-in-picture";
     f.allowFullscreen = true;
-    f.width = "100%"; f.height = "270"; f.style.border = "0";
     document.getElementById("musica-player").replaceChildren(f);
-  }, { once: true });
+    player = f;
+    caixa.classList.add("tocando");
+  }
+  function ligarSom() {
+    if (somLigado || !player) return;
+    somLigado = true;
+    player.contentWindow.postMessage(JSON.stringify({ event: "command", func: "unMute", args: [] }), "*");
+    player.contentWindow.postMessage(JSON.stringify({ event: "command", func: "setVolume", args: [volume] }), "*");
+    player.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
+    dica.textContent = "Tocando agora";
+  }
+  // Automático ao entrar: o navegador só libera som automático para quem já
+  // interagiu com o site/app instalado; para visitante novo, a música já
+  // entra tocando (muda) e o primeiro toque em qualquer lugar liga o som.
+  if (cfg.automatico !== false) {
+    criarPlayer(true);
+    dica.textContent = "Tocando · toque em qualquer lugar para ligar o som";
+    ["pointerdown", "touchstart", "keydown"].forEach((ev) =>
+      window.addEventListener(ev, ligarSom, { once: true, passive: true }));
+  }
+  document.getElementById("musica-play").addEventListener("click", () => {
+    if (!player) { criarPlayer(false); somLigado = true; dica.textContent = "Tocando agora"; }
+    else ligarSom();
+  });
 }
 
 /* Regulador de fundo: mesma foto, de noite a dia (brilho/cor/véu). */
