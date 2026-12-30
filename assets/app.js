@@ -252,22 +252,19 @@ function prepararMusica(cfg) {
   document.getElementById("musica-play").addEventListener("click", () => {
     caixa.classList.add("tocando");
     document.getElementById("musica-dica").textContent = "Tocando agora";
-    const s = document.createElement("script");
-    s.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(s);
-    window.onYouTubeIframeAPIReady = () => {
-      new window.YT.Player("musica-player", {
-        width: "100%", height: "270", videoId: itens[0].id,
-        // Sem playlist vazia: playlist:"" faz o YouTube responder
-        // "Este vídeo não está disponível" mesmo em vídeo liberado.
-        playerVars: { playsinline: 1, rel: 0, origin: location.origin,
-          ...(itens.length > 1 ? { playlist: itens.slice(1).map((m) => m.id).join(",") } : {}) },
-        events: {
-          onReady: (e) => { e.target.setVolume(volume); e.target.playVideo(); },
-          onStateChange: (e) => { if (cfg.repetir && e.data === window.YT.PlayerState.ENDED) e.target.playVideoAt(0); }
-        }
-      });
-    };
+    // Iframe direto no clique: o gesto do toque autoriza o som.
+    // (Carregar a API antes perdia o gesto e exigia um segundo clique.)
+    const ids = itens.map((m) => m.id);
+    const params = new URLSearchParams({ autoplay: "1", playsinline: "1", rel: "0" });
+    if (cfg.repetir) { params.set("loop", "1"); params.set("playlist", ids.join(",")); }
+    else if (ids.length > 1) params.set("playlist", ids.slice(1).join(","));
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + ids[0] + "?" + params;
+    f.title = "Player de música do YouTube";
+    f.allow = "autoplay; encrypted-media; picture-in-picture";
+    f.allowFullscreen = true;
+    f.width = "100%"; f.height = "270"; f.style.border = "0";
+    document.getElementById("musica-player").replaceChildren(f);
   }, { once: true });
 }
 
