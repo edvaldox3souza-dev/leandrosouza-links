@@ -275,7 +275,7 @@ function prepararMusica(cfg) {
     const enviar = (func, args) => player.contentWindow.postMessage(
       JSON.stringify({ event: "command", func, args }), alvo);
     player.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), alvo);
-    setTimeout(() => { enviar("unMute", []); enviar("setVolume", [volume]); enviar("playVideo", []); }, 350);
+    setTimeout(() => { enviar("unMute", []); enviar("setVolume", [100]); enviar("playVideo", []); }, 350);
     dica.textContent = "Tocando agora";
   }
   // Automático ao entrar: o navegador só libera som automático para quem já
