@@ -80,7 +80,7 @@ async function abrirAdmin(estado) {
   (conteudo.links || []).forEach((l, i) => $("links").append(campoLink(l, i)));
   const m = conteudo.musica || {};
   $("m-ativo").checked = !!m.ativo; $("m-titulo").value = m.titulo || "Música do momento";
-  $("m-volume").value = m.volume ?? 70; $("m-repetir").checked = m.repetir !== false;
+  $("m-volume").value = m.volume ?? 70; $("m-repetir").checked = m.repetir !== false; $("m-automatico").checked = m.automatico !== false;
   $("m-lista").value = (m.musicas || []).map(x => x.titulo + " | " + x.url).join("\n");
   const dois = estado && estado.dois_fatores;
   $("estado-2fa").textContent = dois ? "2FA ATIVADO ✅ — login pede senha + código do app." : "2FA desativado. Ative para proteger o painel com código no celular.";
@@ -98,7 +98,7 @@ $("salvar").onclick = async () => {
       // continuava "em breve" e parecia não salvo. Com URL, ativa sozinho.
       return { ...l, url: u, ativo: u ? true : l.ativo, mostrar_em_breve: u ? false : l.mostrar_em_breve };
     });
-    conteudo.musica = { ativo: $("m-ativo").checked, titulo: $("m-titulo").value, volume: Number($("m-volume").value) || 70, repetir: $("m-repetir").checked,
+    conteudo.musica = { ativo: $("m-ativo").checked, titulo: $("m-titulo").value, volume: Number($("m-volume").value) || 70, repetir: $("m-repetir").checked, automatico: $("m-automatico").checked,
       musicas: $("m-lista").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
         if (!l.includes("|")) return { titulo: "Música do momento", url: l };
         const [t, u] = l.split("|").map(s => (s || "").trim()); return { titulo: t, url: u };
