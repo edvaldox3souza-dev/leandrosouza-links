@@ -47,7 +47,7 @@ function campoLink(link, i) {
   };
   const titulo = mk("Título", link.titulo);
   const descricao = mk("Descrição", link.descricao);
-  const url = mk("Endereço (https://...)", link.url, "url");
+  const url = mk("Endereço (https://...)", link.url, "url");   const imagem = mk("Imagem (URL https, opcional — substitui o ícone)", link.imagem, "url");
   const icone = document.createElement("select");
   ["whatsapp","shopee","amazon","mercadolivre","instagram","telegram","youtube","site","outro"].forEach(v => {
     const o = document.createElement("option"); o.value = v; o.textContent = v; if (v === link.icone) o.selected = true; icone.append(o);
@@ -67,7 +67,7 @@ function campoLink(link, i) {
   const remover = document.createElement("button"); remover.type = "button"; remover.className = "perigo"; remover.textContent = "Remover link";
   remover.onclick = () => div.remove();
   div.append(remover);
-  div._ler = () => ({ titulo: titulo.value, descricao: descricao.value, url: url.value, icone: icone.value, ativo: ativo.checked, destaque: destaque.checked, mostrar_em_breve: emBreve.checked, publi: publi.checked, imagem: link.imagem || "" });
+  div._ler = () => ({ titulo: titulo.value, descricao: descricao.value, url: url.value, icone: icone.value, ativo: ativo.checked, destaque: destaque.checked, mostrar_em_breve: emBreve.checked, publi: publi.checked, imagem: imagem.value.trim() || "" });
   return div;
 }
 async function abrirAdmin(estado) {
